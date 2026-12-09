@@ -92,7 +92,7 @@ catalog:
   fflate: ^0.8.3
   hash-sum: ^2.0.0
   hast-util-from-html: ^2.0.3
-  hast-util-select: ^6.0.4
+  hast-util-select: ^7.0.0
   hast-util-to-html: ^9.0.5
   html-tags: ^5.1.0
   markdown-it: ^15.0.0
