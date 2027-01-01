@@ -1011,7 +1011,7 @@ importers:
         specifier: workspace:^
         version: link:../core-vue
       vue:
-        specifier: '>= 3'
+        specifier: '>= 3.5.48'
         version: 3.5.48(typescript@6.0.3)
 
 packages:
