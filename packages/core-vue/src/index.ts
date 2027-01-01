@@ -37,7 +37,9 @@ export async function renderSFCString<RawProps = any>(
     return renderSFCString(source, data, options)
   }
 
-  return renderSFCStringBrowser(source, data, typeof options === 'string' ? options : options?.basePath)
+  return renderSFCStringBrowser(source, data, typeof options === 'string'
+    ? options
+    : options?.basePath)
 }
 
 export type {

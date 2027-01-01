@@ -40,7 +40,12 @@ describe('componentFromReactSource', () => {
     `)
 
     expect(promptProps).toEqual([
-      { key: 'name', title: 'name', type: 'string', value: 'React' },
+      {
+        key: 'name',
+        title: 'name',
+        type: 'string',
+        value: 'React',
+      },
     ])
   })
 

@@ -145,7 +145,9 @@ function resolvePropDef(key: string, propDef: unknown): ComponentProp {
     key,
     title: key,
     type: inferType(propDef),
-    required: options && 'required' in options ? options.required : false,
+    required: options && 'required' in options
+      ? options.required
+      : false,
   }
 
   if (options && typeof options.description === 'string')
@@ -161,7 +163,12 @@ function resolvePropsOption(props: object): ComponentProp[] {
   if (Array.isArray(props)) {
     return props
       .filter((key): key is string => typeof key === 'string')
-      .map(key => ({ key, title: key, type: 'unknown', required: false }))
+      .map(key => ({
+        key,
+        title: key,
+        type: 'unknown',
+        required: false,
+      }))
   }
 
   return Object.entries(props).map(([key, propDef]) => resolvePropDef(key, propDef))

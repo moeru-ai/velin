@@ -14,6 +14,7 @@ import type { OutputModes } from '../../types/vue-repl'
 import type { ImportMap } from './import-map'
 
 import { File as VueFile } from '@velin-dev/source-vue'
+import { version as tsVersion } from 'typescript/package.json'
 import {
   computed,
   reactive,
@@ -75,7 +76,7 @@ export function useStore(
     vueVersion = ref(null),
 
     locale = ref(),
-    typescriptVersion = ref('latest'),
+    typescriptVersion = ref(tsVersion),
     dependencyVersion = ref(Object.create(null)),
     reloadLanguageTools = ref(),
   }: Partial<StoreState> = {},
@@ -219,7 +220,9 @@ export function useStore(
     if (typeof fileOrFilename === 'string') {
       file = new File(
         fileOrFilename,
-        fileOrFilename.endsWith('.vue') ? template.value.newSFC : '',
+        fileOrFilename.endsWith('.vue')
+          ? template.value.newSFC
+          : '',
       )
     }
     else {
@@ -330,7 +333,7 @@ export function useStore(
     }
     if (vueVersion.value)
       files._version = vueVersion.value
-    if (typescriptVersion.value !== 'latest' || files._tsVersion) {
+    if (typescriptVersion.value !== tsVersion || files._tsVersion) {
       files._tsVersion = typescriptVersion.value
     }
     return `#${utoa(JSON.stringify(files))}`
@@ -356,7 +359,9 @@ export function useStore(
         vueVersion.value = saved[filename]
       }
       else if (filename === '_tsVersion') {
-        typescriptVersion.value = saved[filename]
+        typescriptVersion.value = saved[filename] === 'latest'
+          ? tsVersion
+          : saved[filename]
       }
       else {
         setFile(files.value, filename, saved[filename])

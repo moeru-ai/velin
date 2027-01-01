@@ -6,21 +6,21 @@ import type {
   Reactive,
 } from 'vue'
 
-export type RenderComponentInputComponent<T>
+export type RenderComponentInputComponent<T> =
   // eslint-disable-next-line ts/no-empty-object-type
-  = | DefineComponent<T, object, any, {}, {}, {}>
-    | DefineComponent<any, any, any, any, any, any>
-    | DefineComponent<object, object, any>
+  | DefineComponent<T, object, any, {}, {}, {}>
+  | DefineComponent<any, any, any, any, any, any>
+  | DefineComponent<object, object, any>
 
 type LooseRequired<T> = {
   [P in keyof (T & Required<T>)]: (T & Required<T>)[P]
 }
 
-export type InputProps<T>
-  = | T
-    | MaybeRefOrGetter<T>
-    | Record<string, Reactive<any>>
-    | Record<string, MaybeRefOrGetter<any>>
+export type InputProps<T> =
+  | T
+  | MaybeRefOrGetter<T>
+  | Record<string, Reactive<any>>
+  | Record<string, MaybeRefOrGetter<any>>
 
 export interface RenderSFCOptions {
   basePath?: string

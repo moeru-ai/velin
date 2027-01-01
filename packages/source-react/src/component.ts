@@ -50,7 +50,12 @@ export async function componentFromSource<Props = Record<string, unknown>>(
 
   try {
     const result = options.vfs
-      ? await buildVirtualSource(source, { filename, jsxRuntime, loader, vfs: options.vfs })
+      ? await buildVirtualSource(source, {
+          filename,
+          jsxRuntime,
+          loader,
+          vfs: options.vfs,
+        })
       : transformReactSource(source, { filename, jsxRuntime, loader })
 
     code = normalizeDefaultExport(compiledCode(result))
@@ -67,7 +72,9 @@ export async function componentFromSource<Props = Record<string, unknown>>(
     }
 
     return assertComponent<Props>(
-      await evaluate<unknown>(code, { base: toEvaluationBase(filename) }),
+      await evaluate<unknown>(code, {
+        base: toEvaluationBase(filename),
+      }),
       filename,
     )
   }
@@ -94,7 +101,9 @@ export async function componentFromFile<Props = Record<string, unknown>>(
       entryPoints: [filePath],
       external: ['react', 'react/jsx-runtime', 'node:*'],
       format: 'esm',
-      jsx: jsxRuntime === 'classic' ? 'transform' : 'automatic',
+      jsx: jsxRuntime === 'classic'
+        ? 'transform'
+        : 'automatic',
       loader: {
         '.js': loader,
         '.jsx': loader,
@@ -120,7 +129,9 @@ export async function componentFromFile<Props = Record<string, unknown>>(
     }
 
     return assertComponent<Props>(
-      await evaluate<unknown>(code, { base: toEvaluationBase(filename) }),
+      await evaluate<unknown>(code, {
+        base: toEvaluationBase(filename),
+      }),
       filename,
     )
   }

@@ -35,8 +35,16 @@ export function createVirtualFileResolver(vfs: VirtualFilesInput = {}): VirtualF
 export function normalizeVirtualFiles(vfs: VirtualFilesInput): Map<string, string> {
   return new Map(
     vfs instanceof Map
-      ? [...vfs.entries()].map(([key, value]) => [normalizeVirtualPath(key), value])
-      : Object.entries(vfs).map(([key, value]) => [normalizeVirtualPath(key), value]),
+      ? [
+          ...vfs.entries(),
+        ].map(([key, value]) => [
+          normalizeVirtualPath(key),
+          value,
+        ])
+      : Object.entries(vfs).map(([key, value]) => [
+          normalizeVirtualPath(key),
+          value,
+        ]),
   )
 }
 
@@ -81,14 +89,18 @@ function dirnameVirtualPath(filename: string): string {
   const normalized = normalizeVirtualPath(filename)
   const index = normalized.lastIndexOf('/')
 
-  return index === -1 ? '' : normalized.slice(0, index)
+  return index === -1
+    ? ''
+    : normalized.slice(0, index)
 }
 
 function extnameVirtualPath(filename: string): string {
   const basename = normalizeVirtualPath(filename).split('/').pop() ?? ''
   const index = basename.lastIndexOf('.')
 
-  return index > 0 ? basename.slice(index) : ''
+  return index > 0
+    ? basename.slice(index)
+    : ''
 }
 
 function joinVirtualPath(...segments: string[]): string {

@@ -51,7 +51,9 @@ export async function componentFromSource<Props = Record<string, unknown>>(
   }
 
   try {
-    const component = await evaluate<unknown>(code, { base: pathToEvaluationBase(filename) })
+    const component = await evaluate<unknown>(code, {
+      base: pathToEvaluationBase(filename),
+    })
     return ensureComponent<Props>(component, filename)
   }
   catch (error) {
@@ -106,7 +108,9 @@ function ensureComponent<Props>(value: unknown, filename: string): DefineCompone
 function normalizeError(filename: string, stage: 'transform' | 'evaluate', error: unknown): Error {
   const message = errorMessageFrom(error) ?? String(error)
   const prefix = `[${filename}] ${stage}:`
-  const cause = isError(error) ? error : undefined
+  const cause = isError(error)
+    ? error
+    : undefined
 
   if (message.startsWith(prefix)) {
     return cause ?? new Error(message)

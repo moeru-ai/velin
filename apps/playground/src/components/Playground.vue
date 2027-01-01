@@ -28,7 +28,9 @@ const runtimeSources = reactive(
   Object.fromEntries(
     Object.entries(frameworkDefinitions).map(([key, definition]) => [
       key,
-      key === 'vue' ? props.prompt : definition.source,
+      key === 'vue'
+        ? props.prompt
+        : definition.source,
     ]),
   ) as Record<PlaygroundRuntime, string>,
 )

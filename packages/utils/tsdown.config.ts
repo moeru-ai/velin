@@ -7,9 +7,9 @@ export default defineConfig({
     'to-md/index': './src/to-md/index.ts',
     'transformers/typescript/index': './src/transformers/typescript/index.ts',
   },
-  noExternal: [
-    'sucrase',
-  ],
+  deps: {
+    alwaysBundle: ['sucrase'],
+  },
   sourcemap: true,
   unused: true,
   fixedExtension: true,

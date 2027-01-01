@@ -17,14 +17,11 @@
     "@unocss/reset": "catalog:",
     "@velin-dev/vue": "workspace:^",
     "@vitejs/plugin-vue": "catalog:",
-    "@vue-macros/volar": "catalog:",
     "@vue/shared": "catalog:",
     "@vueuse/core": "catalog:",
     "@vueuse/motion": "catalog:",
     "unplugin-vue-markdown": "catalog:",
     "vite-plugin-vue-devtools": "catalog:",
-    "vite-plugin-vue-layouts": "catalog:",
-    "vue-macros": "catalog:",
     "vue-tsc": "catalog:"
   }
 }

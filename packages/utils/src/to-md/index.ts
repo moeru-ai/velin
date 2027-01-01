@@ -27,16 +27,28 @@ const preserveCustomElement: Handlers[string] = (state, node) => {
 
   // Obsolete HTML void elements can fall outside the standard tag list.
   if (!emptyElement.endsWith(closingTag)) {
-    return { type: 'html', value: emptyElement, data: { hName: 'span' } }
+    return {
+      type: 'html',
+      value: emptyElement,
+      data: { hName: 'span' },
+    }
   }
 
   const openingTag = emptyElement.slice(0, -closingTag.length)
 
   return [
     // Treat the boundaries as phrasing content so inline XML stays inline.
-    { type: 'html', value: openingTag, data: { hName: 'span' } },
+    {
+      type: 'html',
+      value: openingTag,
+      data: { hName: 'span' },
+    },
     ...state.all(node),
-    { type: 'html', value: closingTag, data: { hName: 'span' } },
+    {
+      type: 'html',
+      value: closingTag,
+      data: { hName: 'span' },
+    },
   ]
 }
 

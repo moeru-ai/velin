@@ -35,7 +35,9 @@ function arePropsEqual<Props extends object>(previous?: Props, next?: Props) {
 }
 
 function snapshotProps<Props extends object>(props?: Props) {
-  return props === undefined ? undefined : { ...props }
+  return props === undefined
+    ? undefined
+    : { ...props }
 }
 
 function useShallowStableProps<Props extends object>(props?: Props) {
@@ -125,7 +127,9 @@ export function usePrompt<Props extends object = Record<never, never>>(
       return !disposed && renderId.current === generation
     }
 
-    renderComponent(component, ...(stableProps === undefined ? [] : [stableProps]) as RenderComponentArgs<Props>)
+    renderComponent(component, ...(stableProps === undefined
+      ? []
+      : [stableProps]) as RenderComponentArgs<Props>)
       .then((md) => {
         if (!isCurrentRender()) {
           return

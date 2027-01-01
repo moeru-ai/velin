@@ -11,17 +11,10 @@
     "resolveJsonModule": true,
     "types": [
       "vitest",
-      "vite/client",
-      "vite-plugin-vue-layouts/client"
+      "vite/client"
     ],
     "allowJs": true,
     "strict": true,
     "skipLibCheck": true
-  },
-  "vueCompilerOptions": {
-    "plugins": [
-      "@vue-macros/volar/define-models",
-      "@vue-macros/volar/define-slots"
-    ]
   }
 }

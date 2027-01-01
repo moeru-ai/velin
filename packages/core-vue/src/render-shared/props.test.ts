@@ -14,7 +14,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'name', title: 'name', type: 'string', required: false },
+        {
+          key: 'name',
+          title: 'name',
+          type: 'string',
+          required: false,
+        },
       ])
     })
 
@@ -28,7 +33,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'name', title: 'name', type: 'string', required: false },
+        {
+          key: 'name',
+          title: 'name',
+          type: 'string',
+          required: false,
+        },
       ])
     })
   })
@@ -44,7 +54,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'age', title: 'age', type: 'number', required: false },
+        {
+          key: 'age',
+          title: 'age',
+          type: 'number',
+          required: false,
+        },
       ])
     })
 
@@ -58,7 +73,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'age', title: 'age', type: 'number', required: false },
+        {
+          key: 'age',
+          title: 'age',
+          type: 'number',
+          required: false,
+        },
       ])
     })
   })
@@ -74,7 +94,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'active', title: 'active', type: 'boolean', required: false },
+        {
+          key: 'active',
+          title: 'active',
+          type: 'boolean',
+          required: false,
+        },
       ])
     })
 
@@ -88,7 +113,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'active', title: 'active', type: 'boolean', required: false },
+        {
+          key: 'active',
+          title: 'active',
+          type: 'boolean',
+          required: false,
+        },
       ])
     })
   })
@@ -104,7 +134,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'items', title: 'items', type: 'array', required: false },
+        {
+          key: 'items',
+          title: 'items',
+          type: 'array',
+          required: false,
+        },
       ])
     })
 
@@ -118,7 +153,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'items', title: 'items', type: 'array', required: false },
+        {
+          key: 'items',
+          title: 'items',
+          type: 'array',
+          required: false,
+        },
       ])
     })
 
@@ -126,13 +166,21 @@ describe('resolveProps', () => {
       const component = {
         _component: {
           props: {
-            items: { type: Array, default: () => [] },
+            items: {
+              type: Array,
+              default: () => [],
+            },
           },
         },
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'items', title: 'items', type: 'array', required: false },
+        {
+          key: 'items',
+          title: 'items',
+          type: 'array',
+          required: false,
+        },
       ])
     })
   })
@@ -151,10 +199,30 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'name', title: 'name', type: 'string', required: false },
-        { key: 'age', title: 'age', type: 'number', required: false },
-        { key: 'active', title: 'active', type: 'boolean', required: false },
-        { key: 'tags', title: 'tags', type: 'array', required: false },
+        {
+          key: 'name',
+          title: 'name',
+          type: 'string',
+          required: false,
+        },
+        {
+          key: 'age',
+          title: 'age',
+          type: 'number',
+          required: false,
+        },
+        {
+          key: 'active',
+          title: 'active',
+          type: 'boolean',
+          required: false,
+        },
+        {
+          key: 'tags',
+          title: 'tags',
+          type: 'array',
+          required: false,
+        },
       ])
     })
 
@@ -167,8 +235,18 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'name', title: 'name', type: 'string', required: false },
-        { key: 'items', title: 'items', type: 'array', required: false },
+        {
+          key: 'name',
+          title: 'name',
+          type: 'string',
+          required: false,
+        },
+        {
+          key: 'items',
+          title: 'items',
+          type: 'array',
+          required: false,
+        },
       ])
     })
   })
@@ -184,7 +262,12 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'custom', title: 'custom', type: 'unknown', required: false },
+        {
+          key: 'custom',
+          title: 'custom',
+          type: 'unknown',
+          required: false,
+        },
       ])
     })
   })
@@ -200,16 +283,33 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'city', title: 'city', type: 'unknown', required: false },
-        { key: 'unit', title: 'unit', type: 'unknown', required: false },
+        {
+          key: 'city',
+          title: 'city',
+          type: 'unknown',
+          required: false,
+        },
+        {
+          key: 'unit',
+          title: 'unit',
+          type: 'unknown',
+          required: false,
+        },
       ])
     })
 
     it('should resolve array-declared props from ComponentInternalInstance', () => {
-      const component = { props: ['city'] }
+      const component = {
+        props: ['city'],
+      }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'city', title: 'city', type: 'unknown', required: false },
+        {
+          key: 'city',
+          title: 'city',
+          type: 'unknown',
+          required: false,
+        },
       ])
     })
   })
@@ -225,7 +325,13 @@ describe('resolveProps', () => {
       }
       const props = resolveProps(component as any)
       expect(props).toEqual([
-        { key: 'city', title: 'city', type: 'string', required: true, description: 'City to look up' },
+        {
+          key: 'city',
+          title: 'city',
+          type: 'string',
+          required: true,
+          description: 'City to look up',
+        },
       ])
     })
   })

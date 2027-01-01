@@ -1,5 +1,3 @@
-import type { ExportSpecifier, Identifier, Node } from '@babel/types'
-
 import type { File } from './shared'
 
 import {
@@ -11,6 +9,11 @@ import {
   walk,
   walkIdentifiers,
 } from '@vue/compiler-sfc'
+
+// Match the AST version used by the SFC compiler's own parser.
+type Node = Parameters<typeof walkIdentifiers>[0]
+type Identifier = Extract<Node, { type: 'Identifier' }>
+type ExportSpecifier = Extract<Node, { type: 'ExportSpecifier' }>
 
 export function compileModulesForPreview(options: {
   files: Record<string, File>

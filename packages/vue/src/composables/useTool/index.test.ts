@@ -5,7 +5,9 @@ import { useTool } from './'
 
 const GetWeather = defineComponent({
   name: 'get_weather',
-  props: { city: { type: String, required: true } },
+  props: {
+    city: { type: String, required: true },
+  },
   setup: props => () => h('div', `Weather for ${props.city}`),
 })
 
@@ -18,7 +20,9 @@ describe('useTool', () => {
     expect(tool.function.description).toBe('Get the weather.')
     expect(tool.function.parameters).toEqual({
       type: 'object',
-      properties: { city: { type: 'string' } },
+      properties: {
+        city: { type: 'string' },
+      },
       required: ['city'],
       additionalProperties: false,
     })
@@ -57,7 +61,9 @@ describe('useTool', () => {
   it('should stay pending until the last concurrent call settles', async () => {
     const Delayed = defineComponent({
       name: 'delayed_tool',
-      props: { ms: { type: Number, required: true } },
+      props: {
+        ms: { type: Number, required: true },
+      },
       setup(props) {
         const done = ref(false)
         onServerPrefetch(async () => {
@@ -98,7 +104,9 @@ describe('useTool', () => {
         name: 'get_weather',
         parameters: {
           type: 'object',
-          properties: { city: { type: 'string' } },
+          properties: {
+            city: { type: 'string' },
+          },
           required: ['city'],
           additionalProperties: false,
         },

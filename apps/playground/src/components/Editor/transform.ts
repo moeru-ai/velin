@@ -143,7 +143,9 @@ export async function compileFile(
     clientScriptMap = res.map
   }
   catch (e: any) {
-    return [e.stack.split('\n').slice(0, 12).join('\n')]
+    return [
+      e.stack.split('\n').slice(0, 12).join('\n'),
+    ]
   }
 
   clientCode += clientScript
@@ -248,7 +250,9 @@ export async function compileFile(
       // proceed even if css compile errors
     }
     else {
-      isCE ? styles.push(styleResult.code) : (css += `${styleResult.code}\n`)
+      isCE
+        ? styles.push(styleResult.code)
+        : (css += `${styleResult.code}\n`)
     }
   }
   if (css) {
@@ -339,7 +343,6 @@ async function doCompileScript(
     return { code, bindings: compiledScript.bindings, map: compiledScript.map }
   }
   else {
-    // @ts-expect-error TODO remove when 3.6 is out
     const vaporFlag = descriptor.vapor ? '__vapor: true' : ''
     return {
       code: `\nconst ${COMP_IDENTIFIER} = { ${vaporFlag} }`,
@@ -390,7 +393,9 @@ async function doCompileTemplate(
     return { code, map, errors }
   }
 
-  const fnName = ssr ? `ssrRender` : `render`
+  const fnName = ssr
+    ? `ssrRender`
+    : `render`
 
   code
     = `\n${code.replace(

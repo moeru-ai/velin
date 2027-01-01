@@ -110,7 +110,9 @@ function transformModuleToFactory(
   let transformed = code
   const exportStatements: string[] = []
 
-  for (const staticImport of [...findStaticImports(transformed)].reverse()) {
+  for (const staticImport of [
+    ...findStaticImports(transformed),
+  ].reverse()) {
     if (!isRelativeSpecifier(staticImport.specifier)) {
       const replacement = externalImportReplacement(staticImport, externalImports)
       transformed = replaceRange(transformed, staticImport.start, staticImport.end, replacement)
@@ -126,7 +128,9 @@ function transformModuleToFactory(
     transformed = replaceRange(transformed, staticImport.start, staticImport.end, replacement)
   }
 
-  for (const exported of [...findExports(transformed)].reverse()) {
+  for (const exported of [
+    ...findExports(transformed),
+  ].reverse()) {
     const replacement = exportReplacement(transformed, exported, exportStatements)
     if (!replacement) {
       continue
@@ -163,7 +167,9 @@ function importReplacement(staticImport: StaticImport, moduleAccess: string): st
     }
   }
 
-  return lines.length > 0 ? `${lines.join('\n')}\n` : ''
+  return lines.length > 0
+    ? `${lines.join('\n')}\n`
+    : ''
 }
 
 function externalImportReplacement(
@@ -186,7 +192,9 @@ function externalImportReplacement(
     }
   }
 
-  return lines.length > 0 ? `${lines.join('\n')}\n` : ''
+  return lines.length > 0
+    ? `${lines.join('\n')}\n`
+    : ''
 }
 
 function externalImportsFor(specifier: string, externalImports: ExternalImports): Map<string, string> {

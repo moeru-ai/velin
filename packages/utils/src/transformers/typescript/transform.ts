@@ -9,7 +9,12 @@ export function testTs(filename: string | undefined | null) {
 
 export function transformTS(src: string, isJSX?: boolean) {
   return transform(src, {
-    transforms: ['typescript', ...(isJSX ? (['jsx'] as Transform[]) : [])],
+    transforms: [
+      'typescript',
+      ...(isJSX
+        ? (['jsx'] as Transform[])
+        : []),
+    ],
     jsxRuntime: 'preserve',
   }).code
 }

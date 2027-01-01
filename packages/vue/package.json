@@ -52,7 +52,6 @@
     "vue": ">= 3"
   },
   "dependencies": {
-    "@velin-dev/core-vue": "workspace:^",
-    "@velin-dev/utils": "workspace:^"
+    "@velin-dev/core-vue": "workspace:^"
   }
 }

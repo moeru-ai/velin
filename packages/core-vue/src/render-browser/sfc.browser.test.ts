@@ -81,7 +81,12 @@ describe('resolvePropsFromString', async () => {
   it('should be able to render script setup SFC', async () => {
     const props = await resolvePropsFromString(scriptSetupWithPropsSfc)
     expect(props).toEqual([
-      { key: 'date', type: 'string', title: 'date', required: false },
+      {
+        key: 'date',
+        type: 'string',
+        title: 'date',
+        required: false,
+      },
     ])
   })
 })

@@ -55,7 +55,6 @@
     "@vue/compiler-sfc": "catalog:"
   },
   "devDependencies": {
-    "@babel/types": "catalog:",
     "vue": "catalog:"
   }
 }

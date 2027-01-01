@@ -23,7 +23,9 @@ export function useVueImportMap(
   function normalizeDefaults(defaults?: string | (() => string)) {
     if (!defaults)
       return
-    return typeof defaults === 'string' ? defaults : defaults()
+    return typeof defaults === 'string'
+      ? defaults
+      : defaults()
   }
 
   const productionMode = ref(false)
@@ -32,8 +34,12 @@ export function useVueImportMap(
   function getVueURL() {
     const version = vueVersion.value || currentVersion
     return isVaporSupported(version)
-      ? `https://cdn.jsdelivr.net/npm/vue@${version}/dist/vue.runtime-with-vapor.esm-browser${productionMode.value ? `.prod` : ``}.js`
-      : `https://cdn.jsdelivr.net/npm/@vue/runtime-dom@${version}/dist/runtime-dom.esm-browser${productionMode.value ? `.prod` : ``}.js`
+      ? `https://cdn.jsdelivr.net/npm/vue@${version}/dist/vue.runtime-with-vapor.esm-browser${productionMode.value
+        ? `.prod`
+        : ``}.js`
+      : `https://cdn.jsdelivr.net/npm/@vue/runtime-dom@${version}/dist/runtime-dom.esm-browser${productionMode.value
+        ? `.prod`
+        : ``}.js`
   }
 
   const importMap = computed<ImportMap>(() => {
@@ -72,7 +78,13 @@ export interface ImportMap {
 
 export function mergeImportMap(a: ImportMap, b: ImportMap): ImportMap {
   return {
-    imports: { ...a.imports, ...b.imports },
-    scopes: { ...a.scopes, ...b.scopes },
+    imports: {
+      ...a.imports,
+      ...b.imports,
+    },
+    scopes: {
+      ...a.scopes,
+      ...b.scopes,
+    },
   }
 }

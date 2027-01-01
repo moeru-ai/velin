@@ -5,8 +5,6 @@ import type { WorkerLanguageService } from '@volar/monaco/worker'
 import type { Store } from './store'
 import type { CreateData } from './vue.worker'
 
-import EditorWorker from 'monaco-editor-core/esm/vs/editor/editor.worker?worker'
-
 import {
   activateAutoInsertion,
   activateMarkers,
@@ -15,6 +13,7 @@ import {
 import { editor, languages, Uri } from 'monaco-editor-core'
 import { watchEffect } from 'vue'
 
+import EditorWorker from './editor.worker?worker'
 import VueWorker from './vue.worker?worker'
 
 import { debounce } from '../../utils/vue-repl'
@@ -63,11 +62,13 @@ export function initMonaco(store: Store) {
   initted = true
 }
 
-export class WorkerHost {
+const host = {
   onFetchCdnFile(uri: string, text: string) {
     getOrCreateModel(Uri.parse(uri), undefined, text)
-  }
+  },
 }
+
+export type WorkerHost = typeof host
 
 let disposeVue: undefined | (() => void)
 export async function reloadLanguageTools(store: Store) {
@@ -99,15 +100,27 @@ export async function reloadLanguageTools(store: Store) {
     }
   }
 
-  const worker = editor.createWebWorker<WorkerLanguageService>({
-    moduleId: 'vs/language/vue/vueWorker',
-    label: 'vue',
-    host: new WorkerHost(),
-    createData: {
+  const vueWorker = new VueWorker()
+  const ready = new Promise<Worker>((resolve, reject) => {
+    vueWorker.onerror = (event) => {
+      vueWorker.terminate()
+      reject(new Error(event.message))
+    }
+    vueWorker.onmessage = ({ data }) => {
+      if (data === 'inited') {
+        vueWorker.onerror = null
+        vueWorker.onmessage = null
+        resolve(vueWorker)
+      }
+    }
+    vueWorker.postMessage({
+      tsVersion: store.typescriptVersion,
+      tsLocale: store.locale,
       tsconfig: store.getTsConfig?.() || {},
       dependencies,
-    } satisfies CreateData,
+    } satisfies WorkerMessage)
   })
+  const worker = editor.createWebWorker<WorkerLanguageService>({ worker: ready, host })
   const languageId = ['vue', 'javascript', 'typescript']
   const getSyncUris = () =>
     Object.keys(store.files).map(filename => Uri.parse(`file:///${filename}`))
@@ -136,11 +149,11 @@ export async function reloadLanguageTools(store: Store) {
     disposeMarkers()
     disposeAutoInsertion()
     disposeProvides()
+    worker.dispose()
   }
 }
 
-export interface WorkerMessage {
-  event: 'init'
+export interface WorkerMessage extends CreateData {
   tsVersion: string
   tsLocale?: string
 }
@@ -148,31 +161,26 @@ export interface WorkerMessage {
 export function loadMonacoEnv(store: Store) {
   // eslint-disable-next-line no-restricted-globals
   ;(self as any).MonacoEnvironment = {
-    async getWorker(_: any, label: string) {
-      if (label === 'vue') {
-        const worker = new VueWorker()
-        const init = new Promise<void>((resolve) => {
-          worker.addEventListener('message', (data) => {
-            if (data.data === 'inited') {
-              resolve()
-            }
-          })
-          worker.postMessage({
-            event: 'init',
-            tsVersion: store.typescriptVersion,
-            tsLocale: store.locale,
-          } satisfies WorkerMessage)
-        })
-        await init
-        return worker
-      }
+    getWorker() {
       return new EditorWorker()
     },
   }
-  languages.register({ id: 'vue', extensions: ['.vue'] })
-  languages.register({ id: 'javascript', extensions: ['.js'] })
-  languages.register({ id: 'typescript', extensions: ['.ts'] })
-  languages.register({ id: 'css', extensions: ['.css'] })
+  languages.register({
+    id: 'vue',
+    extensions: ['.vue'],
+  })
+  languages.register({
+    id: 'javascript',
+    extensions: ['.js'],
+  })
+  languages.register({
+    id: 'typescript',
+    extensions: ['.ts'],
+  })
+  languages.register({
+    id: 'css',
+    extensions: ['.css'],
+  })
   languages.setLanguageConfiguration('vue', vueLanguageConfig)
   languages.setLanguageConfiguration('javascript', jsLanguageConfig)
   languages.setLanguageConfiguration('typescript', tsLanguageConfig)

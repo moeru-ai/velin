@@ -72,7 +72,9 @@ describe('defineTool', () => {
     })
 
     it('should throw when no name can be derived', () => {
-      const anonymous = defineComponent({ setup: () => () => h('div', 'hi') })
+      const anonymous = defineComponent({
+        setup: () => () => h('div', 'hi'),
+      })
       expect(() => defineTool(anonymous)).toThrow(/Unable to derive a tool name/)
     })
 
@@ -82,7 +84,9 @@ describe('defineTool', () => {
       const declared = Object.assign(
         defineComponent({
           name: 'get_weather',
-          props: { city: { type: String, required: true } },
+          props: {
+            city: { type: String, required: true },
+          },
           setup: props => () => h('div', props.city),
         }),
         { __name: 'GetWeather' },
@@ -95,7 +99,9 @@ describe('defineTool', () => {
     // `Prompt.velin` from that — a dot, which providers reject.
     it('should throw when the derived name is not a usable tool name', () => {
       const dotted = Object.assign(
-        defineComponent({ setup: () => () => h('div', 'hi') }),
+        defineComponent({
+          setup: () => () => h('div', 'hi'),
+        }),
         { __name: 'Prompt.velin' },
       )
 
@@ -189,7 +195,9 @@ describe('defineTool', () => {
     it('should await onServerPrefetch before returning', async () => {
       const Prefetching = defineComponent({
         name: 'forecast',
-        props: { city: { type: String, required: true } },
+        props: {
+          city: { type: String, required: true },
+        },
         setup(props) {
           const forecast = ref('unresolved')
           onServerPrefetch(async () => {
@@ -272,7 +280,9 @@ describe('defineTool', () => {
     it('should not mistake prototype members for supplied arguments', async () => {
       const shadowing = defineComponent({
         name: 'shadowing',
-        props: { toString: { type: String, required: true } },
+        props: {
+          toString: { type: String, required: true },
+        },
         setup: () => () => h('div', 'rendered'),
       })
 
@@ -287,7 +297,9 @@ describe('defineTool', () => {
     it('should let an omitted optional argument fall back to the prop default', async () => {
       const WithDefault = defineComponent({
         name: 'with_default',
-        props: { unit: { type: String, default: 'celsius' } },
+        props: {
+          unit: { type: String, default: 'celsius' },
+        },
         setup: props => () => h('div', `unit ${props.unit}`),
       })
 
@@ -300,7 +312,9 @@ describe('defineTool', () => {
     it('should drop undeclared arguments instead of rendering them', async () => {
       const Anchor = defineComponent({
         name: 'anchor_tool',
-        props: { city: { type: String, required: true } },
+        props: {
+          city: { type: String, required: true },
+        },
         setup: props => () => h('a', `Weather for ${props.city}`),
       })
 

@@ -30,7 +30,12 @@ export function onlySetup<
 
   return setup?.(
     toValue(props) as unknown as LooseRequiredRenderComponentInputProps<ResolvedProps>,
-    { attrs: {}, slots: {}, emit: () => { }, expose: () => { } },
+    {
+      attrs: {},
+      slots: {},
+      emit: () => { },
+      expose: () => { },
+    },
   )
 }
 

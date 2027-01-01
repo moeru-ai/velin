@@ -46,7 +46,9 @@ export async function renderSFC<RawProps = any>(
   props: ComponentProp[]
   rendered: string
 }> {
-  const resolvedOptions = typeof options === 'string' ? { basePath: options } : options ?? {}
+  const resolvedOptions = typeof options === 'string'
+    ? { basePath: options }
+    : options ?? {}
   const evaluatedComponent = resolvedOptions.vfs
     ? await componentFromSource<RawProps>(source, {
         filename: resolvedOptions.filename,

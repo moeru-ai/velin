@@ -48,7 +48,9 @@ const {
 
 initMonaco(store.value)
 
-const lang = computed(() => (props.mode === 'css' ? 'css' : 'javascript'))
+const lang = computed(() => (props.mode === 'css'
+  ? 'css'
+  : 'javascript'))
 
 let editorInstance: monacoEditor.IStandaloneCodeEditor
 function emitChangeEvent() {
@@ -67,7 +69,9 @@ onMounted(() => {
       : { model: null }),
     fontSize: 13,
     tabSize: 2,
-    theme: replTheme.value === 'light' ? theme.light : theme.dark,
+    theme: replTheme.value === 'light'
+      ? theme.light
+      : theme.dark,
     readOnly: props.readonly,
     automaticLayout: true,
     scrollBeyondLastLine: false,
@@ -100,7 +104,9 @@ onMounted(() => {
         return { foreground: 11 }
       case 'variable':
       case 'property':
-        return { foreground: _readonly ? 19 : 9 }
+        return {
+          foreground: _readonly ? 19 : 9,
+        }
       default:
         return { foreground: 0 }
     }
@@ -169,7 +175,9 @@ onMounted(() => {
   // update theme
   watch(replTheme, (n) => {
     editorInstance.updateOptions({
-      theme: n === 'light' ? theme.light : theme.dark,
+      theme: n === 'light'
+        ? theme.light
+        : theme.dark,
     })
   })
 })

@@ -65,7 +65,6 @@
     "vue": ">= 3"
   },
   "dependencies": {
-    "@moeru/std": "catalog:",
     "@unrteljs/eval": "catalog:",
     "@velin-dev/source-vue": "workspace:^",
     "@velin-dev/utils": "workspace:^",
@@ -73,7 +72,6 @@
     "@vue/reactivity": "catalog:",
     "@vue/runtime-core": "catalog:",
     "@vue/server-renderer": "catalog:",
-    "@vue/shared": "catalog:",
     "error-stack-parser": "catalog:",
     "hast-util-from-html": "catalog:",
     "path-browserify-esm": "catalog:",

@@ -155,7 +155,9 @@ function parseToolInput(toolName: string, input: unknown): Record<string, unknow
 }
 
 function describeType(value: unknown): string {
-  return Array.isArray(value) ? 'array' : typeof value
+  return Array.isArray(value)
+    ? 'array'
+    : typeof value
 }
 
 function matchesPropType(prop: ComponentProp, value: unknown): boolean {
@@ -197,7 +199,9 @@ function pickDeclaredProps(toolName: string, props: ComponentProp[], args: Recor
     // Own properties only: a prop named after an `Object.prototype` member
     // (`toString`, `constructor`) would otherwise pick up the inherited value
     // and render it, or fail a type check the model cannot possibly satisfy.
-    const value = Object.hasOwn(args, prop.key) ? args[prop.key] : undefined
+    const value = Object.hasOwn(args, prop.key)
+      ? args[prop.key]
+      : undefined
 
     if (value == null) {
       if (prop.required)

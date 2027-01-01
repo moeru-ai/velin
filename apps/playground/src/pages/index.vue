@@ -11,9 +11,21 @@ const route = useRoute()
 const prompt = ref(Prompt)
 
 const { apply } = useMotion(pageTitleRef, {
-  initial: { opacity: 0, x: 10, transition: { duration: 250 } },
-  enter: { opacity: 1, x: 0, transition: { duration: 250 } },
-  leave: { opacity: 0, x: -10, transition: { duration: 100 } },
+  initial: {
+    opacity: 0,
+    x: 10,
+    transition: { duration: 250 },
+  },
+  enter: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 250 },
+  },
+  leave: {
+    opacity: 0,
+    x: -10,
+    transition: { duration: 100 },
+  },
 })
 
 onMounted(async () => {

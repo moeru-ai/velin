@@ -9,6 +9,15 @@ import VueRouter from 'vue-router/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  resolve: {
+    // The UMD build passes Node's require to its formatter in the browser worker.
+    alias: [
+      {
+        find: 'vscode-html-languageservice/lib/umd',
+        replacement: 'vscode-html-languageservice/lib/esm',
+      },
+    ],
+  },
   optimizeDeps: {
     exclude: ['@vue/repl'],
     entries: [
@@ -42,17 +51,18 @@ export default defineConfig({
       '@vue/language-service',
       '@vue/typescript-plugin/lib/common',
       '@vue/typescript-plugin/lib/requests/getComponentDirectives',
-      '@vue/typescript-plugin/lib/requests/getComponentEvents',
+      '@vue/typescript-plugin/lib/requests/getComponentMeta',
       '@vue/typescript-plugin/lib/requests/getComponentNames',
       '@vue/typescript-plugin/lib/requests/getComponentProps',
       '@vue/typescript-plugin/lib/requests/getComponentSlots',
       '@vue/typescript-plugin/lib/requests/getElementAttrs',
       '@vue/typescript-plugin/lib/requests/getElementNames',
-      '@vue/typescript-plugin/lib/requests/getPropertiesAtLocation',
+      '@vue/typescript-plugin/lib/requests/isRefAtPosition',
       'esbuild-wasm',
       'fflate',
       'hash-sum',
-      'monaco-editor-core/esm/vs/editor/editor.worker',
+      '@volar/typescript',
+      '@vue/typescript-plugin/lib/requests/resolveModuleName',
       'react',
       'react-dom/server',
       'react/jsx-runtime',
@@ -67,6 +77,7 @@ export default defineConfig({
   plugins: [
     // https://router.vuejs.org
     VueRouter({
+      caseSensitive: false,
       dts: resolve(import.meta.dirname, 'src', 'typed-router.d.ts'),
       extensions: ['.vue', '.md'],
     }),

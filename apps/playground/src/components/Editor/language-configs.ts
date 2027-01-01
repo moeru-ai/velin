@@ -93,11 +93,31 @@ export const css: languages.LanguageConfiguration = {
     ['(', ')'],
   ],
   autoClosingPairs: [
-    { open: '{', close: '}', notIn: ['string', 'comment'] },
-    { open: '[', close: ']', notIn: ['string', 'comment'] },
-    { open: '(', close: ')', notIn: ['string', 'comment'] },
-    { open: '"', close: '"', notIn: ['string', 'comment'] },
-    { open: '\'', close: '\'', notIn: ['string', 'comment'] },
+    {
+      open: '{',
+      close: '}',
+      notIn: ['string', 'comment'],
+    },
+    {
+      open: '[',
+      close: ']',
+      notIn: ['string', 'comment'],
+    },
+    {
+      open: '(',
+      close: ')',
+      notIn: ['string', 'comment'],
+    },
+    {
+      open: '"',
+      close: '"',
+      notIn: ['string', 'comment'],
+    },
+    {
+      open: '\'',
+      close: '\'',
+      notIn: ['string', 'comment'],
+    },
   ],
   surroundingPairs: [
     {

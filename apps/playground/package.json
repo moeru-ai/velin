@@ -79,6 +79,7 @@
     "reka-ui": "catalog:",
     "source-map-js": "catalog:",
     "splitpanes": "catalog:",
+    "typescript": "catalog:",
     "vite": "catalog:",
     "volar-service-typescript": "catalog:",
     "vscode-uri": "catalog:",
