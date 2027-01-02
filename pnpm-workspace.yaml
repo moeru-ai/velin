@@ -127,7 +127,7 @@ catalog:
   taze: ^21.4.0
   tsdown: ^0.23.13
   tsx: ^4.23.18
-  typescript: ^6.0.3
+  typescript: ^7.1.2
   unified: ^11.0.5
   unist-util-remove: ^4.0.0
   unocss: 66.15.0
