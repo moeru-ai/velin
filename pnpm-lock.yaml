@@ -388,8 +388,8 @@ catalogs:
       specifier: ^5.1.0
       version: 5.1.0
     markdown-it:
-      specifier: ^15.2.2
-      version: 15.2.2
+      specifier: ^15.3.0
+      version: 15.3.0
     mlly:
       specifier: ^1.8.2
       version: 1.8.2
@@ -978,7 +978,7 @@ importers:
         version: 5.1.0
       markdown-it:
         specifier: 'catalog:'
-        version: 15.2.2
+        version: 15.3.0
       rehype-parse:
         specifier: 'catalog:'
         version: 9.0.1
@@ -4201,8 +4201,8 @@ packages:
     resolution: {integrity: sha512-KFqjOFGluW/tQMBPHE5zlbnroHGUZ0Rfy/tClt+V6o9/j/vxGfFs3pSaNb7RlLeinYRtSeFYBqjSN43G7fsclQ==}
     hasBin: true
 
-  markdown-it@15.2.2:
-    resolution: {integrity: sha512-pGN/uzpFJntXypDJ9SCeQaeDqppePXLyoXEjLWG1d0M5HEkMWCXyAG41SDoWZN80alIzb7HnbURo4ixRWiV32A==}
+  markdown-it@15.3.0:
+    resolution: {integrity: sha512-phuQb7yf3trNLSuYOVjh21ELavvwouTD9jFqxvgY4VzYdWbcv0v2icOe4ewmcmTvl4phVxDFJorfIZBa7mMjlQ==}
     hasBin: true
 
   markdown-table@2.0.0:
@@ -9191,7 +9191,7 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
-  markdown-it@15.2.2:
+  markdown-it@15.3.0:
     dependencies:
       argparse: 3.0.5
       entities: 8.1.0
