@@ -128,7 +128,7 @@ catalog:
   tsdown: ^0.23.13
   tsx: ^4.23.18
   typescript: ^6.0.3
-  unified: ^11.0.5
+  unified: ^11.0.6
   unist-util-remove: ^4.0.0
   unocss: 66.15.0
   unocss-preset-scrollbar: ^4.0.0

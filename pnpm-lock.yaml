@@ -451,8 +451,8 @@ catalogs:
       specifier: ^6.0.3
       version: 6.0.3
     unified:
-      specifier: ^11.0.5
-      version: 11.0.5
+      specifier: ^11.0.6
+      version: 11.0.6
     unist-util-remove:
       specifier: ^4.0.0
       version: 4.0.0
@@ -996,7 +996,7 @@ importers:
         version: 3.35.1
       unified:
         specifier: 'catalog:'
-        version: 11.0.5
+        version: 11.0.6
       unist-util-remove:
         specifier: 'catalog:'
         version: 4.0.0
@@ -5247,8 +5247,8 @@ packages:
     resolution: {integrity: sha512-yLSH4py7oFH3oG/9K+XWrz1pSi3dfUrWEnInbxMfArOfc1+33BlGPQtLsOYwvdMy11AwUBetYuaRxSPqgkq+8g==}
     engines: {node: '>=4'}
 
-  unified@11.0.5:
-    resolution: {integrity: sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==}
+  unified@11.0.6:
+    resolution: {integrity: sha512-lOd0yuWW8+Z9XBZBARv6Oy2ShiE6vno8aGMpDHZpoaTaaWlX1DvtkaE8y3bgxmeZQ4RBPMpN5vLNFvyO60MaaQ==}
 
   unified@9.2.2:
     resolution: {integrity: sha512-Sg7j110mtefBD+qunSLO1lqOEKdrwBFBrR6Qd8f4uwkhWNlbkaqwHse6e7QvD3AP/MNoJdEDLaf8OxYyoWgorQ==}
@@ -10129,14 +10129,14 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       hast-util-from-html: 2.1.0
-      unified: 11.0.5
+      unified: 11.0.6
 
   rehype-remark@10.0.1:
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       hast-util-to-mdast: 10.1.4
-      unified: 11.0.5
+      unified: 11.0.6
       vfile: 6.0.3
 
   rehype-remove-comments@6.1.1:
@@ -10189,7 +10189,7 @@ snapshots:
     dependencies:
       '@types/mdast': 4.0.4
       mdast-util-to-markdown: 2.2.6
-      unified: 11.0.5
+      unified: 11.0.6
 
   remove-markdown@0.6.4: {}
 
@@ -10535,7 +10535,7 @@ snapshots:
 
   unicode-emoji-modifier-base@1.0.0: {}
 
-  unified@11.0.5:
+  unified@11.0.6:
     dependencies:
       '@types/unist': 3.0.3
       bail: 2.0.2
